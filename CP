@@ -4,7 +4,7 @@
 # License: GPLv3
 # Online: https://perso.crans.org/besson/bin/CP
 # Online(2): https://bitbucket.org/lbesson/bin/src/master/CP
-# Date: 29-04-2023
+# Date: 02-10-2026
 #
 # A small wrapper around the output of the 'rsync' command, adding colors for interesting parts.
 # Can be save to ~/bin/CP for example (or anywhere in your path).
@@ -52,6 +52,7 @@ echo -e "CP: receiving the argument(s) ${@}" >> /tmp/CP.log
 	--human-readable \
 	--progress \
 	--archive \
+	-avz \
 	"$@" \
 	2>&1) \
 	| $GREP -vP "^\s*((\[|\]|\(|\))\s*)+$" \

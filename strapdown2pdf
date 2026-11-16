@@ -151,7 +151,7 @@ StrapDown2PDF() {
 	# Be sure we have a nice HTML or Markdown file and not something else :)
 	if [ "${name}.html" != "${input}" ]; then
 		echo -e "${red}WARNING${white} The input file ${input} seems to not be a valid HTML file."
-		if [ "${input%.md}.md" != "${input}" ]; then
+		if [ "${input%.md}.md" != "${input}" || "${input%.qmd}.qmd" != "${input}"]; then
 			echo -e "${red}WARNING${white} The input file ${input} seems to not be a Markdown either."
 			echo -e "${red}I prefer to quit NOW.${white}"
 			exit 5
